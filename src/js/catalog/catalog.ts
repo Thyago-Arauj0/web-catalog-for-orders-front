@@ -1,13 +1,14 @@
 import { getProductsByCategory } from "../../services/Product.js";
 import { getCategories } from "../../services/Category.js";
-import ProductContainerByCategoryLayout from "../../layout/Catalog/ProductContainerByCategoryLayout.js";
+import ProductContainerByCategoryLayout from "../../layout/catalog/ProductContainerByCategoryLayout.js";
 import type { Category } from "../../types/CategoryType.js";
-import ProductCardLayout from "../../layout/Catalog/productCardLayout.js";
+import ProductCardLayout from "../../layout/catalog/productCardLayout.js";
 import { searchFilter } from "./utils/search-filter.js";
 import { setupShowMore, getProductLimit } from "./utils/setup-show-more.js";
 declare const lucide: any;
 import type { Product } from "../../types/ProductType.js";
 import { slug } from "../../utils/slug.js";
+
 
 let allProducts: Product[] = []
 
@@ -53,7 +54,6 @@ async function renderProductsByCategory() {
   }
 }
 
-
 async function renderFilteredProducts(products: Product[]){
   const container = document.getElementById('products-container');
   if (!container) return
@@ -96,9 +96,7 @@ async function renderCategories() {
   }
 }
 
-
-
-async function init(){
+export async function initCatalog(){
   const inputSearchProducts = document.getElementById('search-products')
   await renderProductsByCategory();
   renderCategories();
@@ -112,8 +110,6 @@ async function init(){
     const filtered = searchFilter(value, allProducts);
     renderFilteredProducts(filtered);
   })
-
 }
 
-init()
 
