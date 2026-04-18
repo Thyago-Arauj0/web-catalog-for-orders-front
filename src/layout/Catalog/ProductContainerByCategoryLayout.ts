@@ -1,6 +1,6 @@
 import { slug } from "../../utils/slug.js"
 
-export default function ProductContainerByCategoryLayout(categoryId: number, categoryName: string, productsHtml: string) {
+export default function ProductContainerByCategoryLayout(categoryId: number = 0, categoryName: string = '', productsHtml: string = '') {
   return `
   <section class="productsByCategory" data-category-id="${categoryId}" data-offset="0">
     <div id="${slug(categoryName)}" class="text-2xl flex mt-16 font-medium  pb-2 scroll-mt-28">

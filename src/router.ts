@@ -5,7 +5,7 @@ import { renderShoppingCart } from "./pages/shopping-cart.js"
 import { renderCatalog } from "./pages/catalog.js";
 
 export function router() {
-  console.log("oi")
+
   const path = window.location.pathname;
 
   if (path === "/") return renderCatalog()

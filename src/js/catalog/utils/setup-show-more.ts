@@ -1,4 +1,4 @@
-import ProductCardLayout from "../../../layout/catalog/productCardLayout.js"
+import ProductCardLayout from "../../../layout/catalog/productCardLayout.js" 
 import { getProductsByCategory } from "../../../services/Product.js"
 declare const lucide: any;
 

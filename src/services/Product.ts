@@ -28,3 +28,17 @@ export const getProductsByCategory = async (categoryId: number, limit: number, o
     throw error
   }
 }
+
+
+export const getProductWithAdditionalGroup = async (productId: number) =>{
+  try{
+    const response = await fetch(`${API_BASE_URL}/products/additionals/${productId}`)
+    if (!response.ok) {
+      throw new Error("Erro ao buscar produto");
+    }
+    return await response.json();
+  }catch(error){
+    console.error('Erro ao buscar produtos e grupo de adicionais:', error)
+    throw error
+  }
+}

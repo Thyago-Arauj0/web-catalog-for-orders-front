@@ -1,12 +1,22 @@
-import { getProductsByCategory } from "../../services/Product.js";
+//Services
+import { getProductsByCategory, getProductWithAdditionalGroup } from "../../services/Product.js";
 import { getCategories } from "../../services/Category.js";
+
+//Layout
 import ProductContainerByCategoryLayout from "../../layout/catalog/ProductContainerByCategoryLayout.js";
-import type { Category } from "../../types/CategoryType.js";
-import ProductCardLayout from "../../layout/catalog/productCardLayout.js";
-import { searchFilter } from "./utils/search-filter.js";
-import { setupShowMore, getProductLimit } from "./utils/setup-show-more.js";
+import ProductCardLayout from "../../layout/catalog/ProductCardLayout.js";
+import { renderHeaderComponent } from "../../layout/catalog/Header.js";
+import { renderFooterComponent } from "../../layout/catalog/Footer.js";
+
+//Types
 declare const lucide: any;
 import type { Product } from "../../types/ProductType.js";
+import type { Category } from "../../types/CategoryType.js";
+
+//Utils
+import { searchFilter } from "./utils/search-filter.js";
+import { setupShowMore, getProductLimit } from "./utils/setup-show-more.js";
+import { openModalProduct } from "./utils/add-in-cart.js";
 import { slug } from "../../utils/slug.js";
 
 
@@ -45,7 +55,6 @@ async function renderProductsByCategory() {
     container.innerHTML = validResults.map(r => r!.html).join('');
 
     allProducts = validResults.flatMap(r => r!.products);
-    lucide.createIcons();
     setupShowMore(getProductLimit());
   }
   catch (error) {
@@ -62,10 +71,13 @@ async function renderFilteredProducts(products: Product[]){
     container.innerHTML = '<p>Nenhum produto encontrado</p>';
     return;
   }
+  container.classList.add("flex", "flex-wrap")
 
   container.innerHTML = products.map(product => {
-    return ProductCardLayout(product)
+    const productsCardsHtml = ProductCardLayout(product)
+    return productsCardsHtml
   }).join('')
+  
 }
 
 
@@ -96,10 +108,14 @@ async function renderCategories() {
   }
 }
 
+
 export async function initCatalog(){
   const inputSearchProducts = document.getElementById('search-products')
+
+  renderHeaderComponent()
+  renderFooterComponent()
   await renderProductsByCategory();
-  renderCategories();
+  await renderCategories();
 
   inputSearchProducts?.addEventListener("input", (e)=>{
     const value = (e.target as HTMLInputElement).value;
@@ -109,7 +125,31 @@ export async function initCatalog(){
     }
     const filtered = searchFilter(value, allProducts);
     renderFilteredProducts(filtered);
+    lucide.createIcons()
   })
+
+  // -----------------------------------------------
+
+  document.addEventListener("click", async (e) => {
+    try{
+      const button = (e.target as HTMLElement)?.closest(".product-card");
+
+      if (!button) return;
+
+      const id = Number(button.getAttribute("data-id"));
+
+      const product = await getProductWithAdditionalGroup(id)
+
+      if (!product) return;
+
+      openModalProduct(product)
+    }catch(error){
+        console.error("Erro ao abrir modal:", error);
+    }
+  });
+
+
+  lucide.createIcons()
 }
 
 

@@ -13,7 +13,38 @@ export type Product = {
 };
 
 
+export type ProductWithAdditionals = Product & {
+  additionalsGroups: AdditionalGroup[];
+};
 
-  // category          Category?         @relation(fields: [categoryId], references: [id])
-  // orderItems        OrderItem[]
-  // additionalsGroups AdditionalGroup[] @relation("ProductAdditionalsGroups")
+type AdditionalGroup = {
+  id: number;
+  name: string;
+  additionals: Additional[];
+};
+
+type Additional = {
+  id: number;
+  name: string;
+  price: number;
+  stock: number;
+  status: boolean;
+};
+
+
+export type CartItem = {
+  image: string;
+  name: string;
+  price: number;
+  quantity: number;
+  description: string;
+  subtotal: number;
+  additionals: {
+    id: string;
+    name: string;
+    price: number;
+    quantity: number;
+  }[];
+  additionalsTotal: number;
+  total: number;
+}
